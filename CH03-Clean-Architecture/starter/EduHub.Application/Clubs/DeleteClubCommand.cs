@@ -16,7 +16,7 @@ public class DeleteClubCommandHandler
     public Task HandleAsync(DeleteClubCommand command, CancellationToken ct = default)
     {
         // TODO 5: gọi _repository.DeleteAsync(command.Id, ct)
-        //         (repository sẽ throw KeyNotFoundException nếu không có club)
-        throw new NotImplementedException();
+       // Repository sẽ ném KeyNotFoundException nếu không tìm thấy câu lạc bộ
+        return _repository.DeleteAsync(command.Id, ct);
     }
 }
