@@ -1,3 +1,4 @@
+
 using EduHub.Domain.Entities;
 using EduHub.Domain.Interfaces;
 
@@ -15,12 +16,21 @@ public class CreateClubCommandHandler
         _repository = repository;
     }
 
-    public Task<Club> HandleAsync(CreateClubCommand command, CancellationToken ct = default)
+    public async Task<Club> HandleAsync(CreateClubCommand command, CancellationToken ct = default)
     {
-        // TODO 4a: throw ArgumentException nếu Name rỗng hoặc toàn khoảng trắng
-        // TODO 4b: throw ArgumentException nếu Name dài hơn MaxNameLength (50) ký tự
-        // TODO 4c: tạo club bằng Club.Create(...), lưu bằng _repository.AddAsync(club, ct)
-        // TODO 4d: trả về club vừa tạo
-        throw new NotImplementedException();
+        // TODO 4a: Kiểm tra tên câu lạc bộ không được rỗng hoặc chỉ chứa khoảng trắng
+        if (string.IsNullOrWhiteSpace(command.Name))
+            throw new ArgumentException("Tên câu lạc bộ không được để trống.", nameof(command.Name));
+
+        // TODO 4b: Kiểm tra tên câu lạc bộ không được dài quá 50 ký tự
+        if (command.Name.Length > MaxNameLength)
+            throw new ArgumentException("Tên câu lạc bộ không được vượt quá 50 ký tự.", nameof(command.Name));
+
+        // TODO 4c: Tạo câu lạc bộ mới và lưu vào repository
+        var club = Club.Create(command.Name, command.Description);
+        await _repository.AddAsync(club, ct);
+
+        // TODO 4d: Trả về câu lạc bộ vừa tạo
+        return club;
     }
 }
